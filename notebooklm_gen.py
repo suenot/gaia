@@ -640,6 +640,14 @@ async def generate_artifact(page, kind: str, language: str, instructions: str,
         # the tile opens the customize popover directly.
         btn = page.locator(f"[role='button'][aria-label='{tile}'], button[aria-label='{tile}']")
     if await btn.count() == 0:
+        # Adding pasted text can leave the new Notebook UI inside its Note
+        # panel. Return to Studio before looking for the visible artifact tile.
+        studio = page.get_by_text("Studio", exact=True)
+        if await studio.count():
+            await studio.first.click()
+            await page.wait_for_timeout(600)
+        btn = page.get_by_text(tile, exact=True)
+    if await btn.count() == 0:
         log(f"ERROR: '{label}' button not found in Studio.");
         await dump_ui(page, f"no {label}")
         return False
@@ -649,12 +657,23 @@ async def generate_artifact(page, kind: str, language: str, instructions: str,
 
     # Language (both popovers expose 'Choose language').
     await _set_language(page, language, debug)
+    if kind == "audio" and language:
+        chosen = page.locator("mat-select, [role='combobox']")
+        visible = (await chosen.first.inner_text()).strip() if await chosen.count() else ""
+        names = LANG_ALIASES.get(language.lower(), [language])
+        if language.lower() in ("chinese (simplified)", "chinese (traditional)"):
+            names = [name for name in names if name != "中文"]
+        if not any(visible.lower() == name.lower() for name in names):
+            log(f"ERROR: audio language selection not confirmed: {visible!r}")
+            return False
 
     if kind == "audio":
         if fmt:
-            await _select_format_tile(page, fmt)   # Deep Dive / Brief / Critique / Debate
-        if length:
-            await _select_audio_length(page, length)  # Short / Default / Long
+            if not await _select_format_tile(page, fmt):
+                return False
+        if length and fmt != "Brief":
+            if not await _select_audio_length(page, length):
+                return False
         if instructions:
             ta = page.locator("textarea[aria-label*='focus on in this episode' i]")
             if await ta.count() > 0:
@@ -682,7 +701,9 @@ async def generate_artifact(page, kind: str, language: str, instructions: str,
     await page.wait_for_timeout(500)
     await shot(page, f"nlm_05_{kind}_ready", debug)
     # Click Generate (the popover's primary button).
-    gen = page.locator("button:has-text('Generate')")
+    gen = page.get_by_text("Generate now", exact=True)
+    if await gen.count() == 0:
+        gen = page.locator("button:has-text('Generate')")
     if await gen.count() == 0:
         log("ERROR: Generate button not found in popover.");
         await dump_ui(page, f"{kind} popover no-generate")
