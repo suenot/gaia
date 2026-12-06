@@ -18,6 +18,10 @@ they call a documented API with an API key you create yourself.)
 - **AI Studio speech** — speech-to-text, text-to-speech and replicating **your own**
   voice through the documented Gemini API. This is the one part that uses an API key
   and not the browser session — see [AI Studio speech](#ai-studio-speech-stt--tts--voice-replication)
+- **MCP server** — Claude Code, Codex and other agents run all of the above as tools,
+  one browser session at a time — see [MCP server](#mcp-server-claude-code-codex)
+
+Version: see `pyproject.toml` and [CHANGELOG.md](CHANGELOG.md).
 
 ## 🏭 The Content Factory
 
@@ -93,6 +97,7 @@ python3 login_camoufox.py --bootstrap
 | `youtube_upload.py`   | YouTube Studio: upload a video with title/description/tags/thumbnail, audience + visibility, from a `video_maker` metadata JSON — no Data API |
 | `music_gen.py`        | Music: Gemini "Create music" / Labs MusicFX — *built, not yet verified end-to-end* |
 | `aistudio_speech.py`  | AI Studio speech CLI: `check`, `voices list/replicate/delete`, `consent-text`, `tts`, `stt` — Gemini API + your own key, **not** the Camoufox session (package `aistudio/`, `requirements-aistudio.txt`, tests in `tests/aistudio/`) |
+| `gaia_mcp.py`         | MCP server for Claude Code, Codex and other agents: every tool above as a background job, one browser session at a time (see [MCP server](#mcp-server-claude-code-codex); tests in `tests/mcp/`) |
 | `gemini_common.py`    | Shared helpers: persistent launch, cookies, prompt editor, screenshots |
 | `cookies_firefox.py`  | Extract & convert Firefox cookies → Playwright format |
 | `explore.py`          | Dev tool: deep-walk the DOM (incl. shadow roots) to find selectors if the UI changes |
@@ -439,6 +444,65 @@ The offline suite covers config and the 0600 rule, key redaction, the repo-path 
 golden JSON, the real SDK's wire format through a mocked transport, response parsers, error mapping, the consent
 table (byte for byte against Google's published statements) and every CLI `--dry-run` path. Live tests never
 create a replicated voice; the first replication is a manual step by the account holder.
+
+## MCP server (Claude Code, Codex)
+
+\`gaia_mcp.py\` exposes GAIA to any MCP client over stdio, so Claude Code, Codex or another agent can generate images, videos, NotebookLM overviews and music, upload to YouTube and run AI Studio speech on its own. The server itself needs only the Python standard library (3.10+); each job runs in GAIA's own environment.
+
+### Connect
+
+\`\`\`bash
+# Claude Code (all projects)
+claude mcp add --scope user gaia -- uv run --no-project --quiet --python 3.12 /abs/path/to/gaia/gaia_mcp.py
+
+# Codex
+codex mcp add gaia -- uv run --no-project --quiet --python 3.12 /abs/path/to/gaia/gaia_mcp.py
+\`\`\`
+
+Or by hand in \`~/.codex/config.toml\`:
+
+\`\`\`toml
+[mcp_servers.gaia]
+command = "uv"
+args = ["run", "--no-project", "--quiet", "--python", "3.12", "/abs/path/to/gaia/gaia_mcp.py"]
+\`\`\`
+
+Any Python 3.10+ works in place of \`uv run ...\` (\`command = "/usr/local/bin/python3.12"\`, \`args = ["/abs/path/to/gaia/gaia_mcp.py"]\`). Sign in once before the first job: run \`python3 login_camoufox.py\` yourself, or ask the agent to call the \`login\` tool and sign in to Google in the window it opens.
+
+### Tools
+
+| Tool | What it does |
+|------|--------------|
+| \`status\` | Version, repo, runtime, whether the session files exist, active jobs |
+| \`generate_image\` | Gemini image from \`prompt\`, optional \`references\` (absolute paths) |
+| \`generate_video\` | Veo video: text to video, or \`image\` to video |
+| \`flow_video\` | Veo clip in a Google Flow project (\`project\`, optional \`image\`) |
+| \`notebooklm\` | Notebook from \`source_text\` / \`source_urls\` / \`source_files\` / \`discover\`; Audio Overview, Slide Deck and Video Overview in any \`language\` |
+| \`generate_music\` | Gemini "Create music" or Labs MusicFX (experimental) |
+| \`youtube_upload\` | Upload through YouTube Studio; \`visibility\` defaults to \`private\` |
+| \`login\` | Open the Camoufox window on Gemini; returns at once when the session is valid |
+| \`speech_tts\`, \`speech_stt\` | AI Studio speech (needs your \`GEMINI_API_KEY\`; \`out_dir\` must be an absolute path outside the repo) |
+| \`job_status\` | Wait for a job (up to 50 s per call) and read its state, exit code, saved files and log tail |
+| \`list_jobs\`, \`cancel_job\`, \`list_outputs\` | Recent jobs, stop a job, newest files in \`output/\` |
+
+### How a job runs
+
+1. A generation tool checks its arguments, queues a job and returns its \`job_id\` at once.
+2. The client calls \`job_status\` with \`wait_s\` (up to 50, under Codex's default 60 s tool timeout) until the state is \`done\`, \`failed\`, \`cancelled\` or \`lost\`.
+3. \`done\` lists the new files under \`outputs\` (and the video link under \`urls\` for YouTube). \`failed\` gives the script's exit code and its meaning; exit 3 means the Google session needs the \`login\` tool.
+
+Each job runs in a detached runner process, so it survives a client restart, and every client sees the same jobs. Browser jobs take one lock (\`session.lock\`) and run one at a time in arrival order, which keeps the single-session rule even with Claude Code and Codex connected together. Speech jobs do not use the browser and skip the queue.
+
+Job scripts run in GAIA's runtime, chosen in this order: \`$GAIA_PYTHON\`, a \`venv/\` or \`.venv/\` in the repo, then \`uv run --with-requirements requirements.txt\` (Python \`$GAIA_PY_VERSION\`, default 3.12; the first uv build downloads the dependencies once).
+
+| Variable | Default | Meaning |
+|----------|---------|---------|
+| \`GAIA_HOME\` | directory of \`gaia_mcp.py\` | GAIA checkout to run |
+| \`GAIA_MCP_STATE\` | \`~/.local/state/gaia-mcp\` | Jobs (\`jobs/<id>/\` with \`job.json\`, \`state.json\`, \`log.txt\`) and the session lock |
+| \`GAIA_PYTHON\` | unset | Interpreter with GAIA's dependencies |
+| \`GAIA_PY_VERSION\` | \`3.12\` | Python for the uv fallback |
+
+Offline tests (fake scripts, no browser): \`uv run --no-project --python 3.12 --with pytest pytest tests/mcp\`.
 
 ## How it works
 

@@ -1,0 +1,17 @@
+# Version source for GAIA (SemVer). Dependencies stay in requirements*.txt, so the
+# Camoufox / Playwright pins have one home; nothing here is built or installed.
+[project]
+name = "gaia"
+version = "0.2.0"
+description = "Drive Gemini, Flow and NotebookLM from your own logged-in Google session, from the shell or from Claude Code and Codex over MCP"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11,<3.14"
+
+[project.urls]
+Homepage = "https://gaia.suenot.com"
+Repository = "https://github.com/suenot/gaia"
+Changelog = "https://github.com/suenot/gaia/blob/main/CHANGELOG.md"
+
+[tool.uv]
+package = false
