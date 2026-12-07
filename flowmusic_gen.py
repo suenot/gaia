@@ -24,6 +24,12 @@ async def main():
         page = await prepare_persistent_page(ctx, cookies)
         await page.goto("https://www.flowmusic.app/", wait_until="domcontentloaded")
         await page.wait_for_timeout(7000)
+        # every song starts in a NEW chat: the Producer keeps the context of the session (earlier lyrics leak in)
+        ns = page.get_by_role("button", name=re.compile("New session", re.I))
+        if await ns.count():
+            await ns.first.click()
+            await page.wait_for_timeout(3000)
+        print("start url:", page.url, flush=True)
         ta = page.locator("textarea[aria-label='Chat message']")
         if not await ta.count():
             print("ERROR: no chat box (not logged in to Flow Music?)", flush=True); sys.exit(3)
@@ -31,7 +37,8 @@ async def main():
         await ta.fill(prompt)
         await page.wait_for_timeout(500)
         await page.get_by_role("button", name="Send message").click()
-        print("sent prompt", flush=True)
+        await page.wait_for_timeout(4000)
+        print("sent prompt; session url:", page.url, flush=True)
         href = None
         for i in range(args.timeout // 10):
             await page.wait_for_timeout(10000)
@@ -43,7 +50,10 @@ async def main():
         await page.wait_for_timeout(5000)
         await page.goto("https://www.flowmusic.app" + href, wait_until="domcontentloaded")
         await page.wait_for_timeout(8000)
-        await page.locator("button[aria-label^='More options for']").first.click()
+        more = page.locator("button[aria-label^='More options for']").first
+        await more.wait_for(state="visible", timeout=120000)
+        await page.wait_for_timeout(3000)
+        await more.click()
         await page.wait_for_timeout(1200)
         await page.locator("div:text-is('Download')").first.click()
         await page.wait_for_timeout(1200)

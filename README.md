@@ -562,3 +562,7 @@ Offline tests (fake scripts, no browser): \`uv run --no-project --python 3.12 --
 
 [MIT](LICENSE) — fork it and adapt to your brand with any AI agent. See the
 **Disclaimer** above: personal/educational use, your own account, at your own risk.
+
+## Flow Music songs (flowmusic_gen.py)
+
+`python flowmusic_gen.py --prompt-file p.txt --out /abs/song.mp3` generates a song in Flow Music (Lyria) and downloads the MP3. **Every song is generated in a NEW session**: the script clicks "New session" first, because the Producer keeps the chat context and earlier lyrics leak into the next song. Headless by default, `--headed` only for login.
