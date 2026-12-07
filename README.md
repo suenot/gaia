@@ -132,7 +132,7 @@ python3 gemini_image_gen.py --prompt-file prompts/example.txt --debug --keep-ope
 | `--profile`     | `default-release` | Firefox profile logged into Gemini (name / dir / path) |
 | `--prompt`      | — | Inline prompt text |
 | `--prompt-file` | — | Read the prompt from a file (use this for multi-line prompts) |
-| `--headless`    | off | Run with no visible window (visible is more reliable with Google) |
+| `--headed`      | off | Show the browser window. Default is headless; use it only when the user must act in it (login, captcha). `--headless` is a no-op kept for old callers |
 | `--timeout`     | `240` | Max seconds to wait for image generation |
 | `--quiet`       | `8` | Seconds of no new images before generation is considered finished |
 | `--keep-open`   | off | Leave the browser open after finishing (Ctrl+C to quit) |

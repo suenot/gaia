@@ -97,7 +97,7 @@ def _geoip_available() -> bool:
         return False
 
 
-def make_camoufox(headless: bool = False):
+def make_camoufox(headless: bool = True):
     """Return an AsyncCamoufox context manager configured for a STABLE identity:
     a persistent profile (its own Google session survives across runs) and a
     pinned fingerprint (same device every launch). Yields a *persistent
@@ -397,7 +397,7 @@ async def open_upload_menu(page) -> bool:
                 log(f"  JS click failed too: {str(e2).splitlines()[0][:60]}")
                 return False
         try:
-            await page.wait_for_selector("[role=menu]", state="visible", timeout=6000)
+            await page.wait_for_selector("[role=menu]:visible, .cdk-overlay-container span:text-is('Upload files')", state="visible", timeout=6000)
         except Exception:  # noqa: BLE001
             if attempt == 2:
                 log("  upload menu never opened")

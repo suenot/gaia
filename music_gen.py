@@ -52,6 +52,7 @@ from gemini_common import (
     fill_prompt,
     find_editor,
     hold,
+    open_upload_menu,
 )
 
 GEMINI_URL = "https://gemini.google.com/app"
@@ -430,17 +431,9 @@ async def ensure_upload_button(page, attempts: int = 6) -> bool:
 
 
 async def _open_upload_menu(page) -> bool:
-    btn = page.locator(UPLOAD_TOOLS_BTN)
-    if await btn.count() == 0:
-        log(f"  '{UPLOAD_TOOLS_BTN}' not found")
-        return False
-    await btn.first.click()
-    try:
-        await page.wait_for_selector("[role=menu]", state="visible", timeout=8000)
-    except Exception:  # noqa: BLE001
-        return False
-    await page.wait_for_timeout(400)
-    return True
+    # Shared opener: retries and falls back to a full pointer-event click when the
+    # composer's animation stalls Playwright's actionability check.
+    return await open_upload_menu(page)
 
 
 async def enable_create_music(page, debug: bool) -> Tuple[bool, bool]:
@@ -457,6 +450,9 @@ async def enable_create_music(page, debug: bool) -> Tuple[bool, bool]:
     item = page.locator("[role=menuitemcheckbox]:has-text('Create music')")
     if await item.count() == 0:
         item = page.locator("[role=menuitem]:has-text('Create music')")
+    if await item.count() == 0:
+        # 2026-12 UI: the tools menu is a plain overlay of spans, no menu roles
+        item = page.locator(".cdk-overlay-container span:text-is('Create music')")
     if await item.count() == 0:
         item = page.locator("button:has-text('Create music')")
     if await item.count() == 0:
@@ -509,7 +505,7 @@ async def set_music_model(page, model: str, debug: bool) -> bool:
     """Pick the Gemini model in the composer's model picker (e.g. '4 Argon', '3.1 Pro')."""
     import re as _re
     try:
-        btn = page.locator("button").filter(has_text=_re.compile(r"(Flash|Pro|Argon)", _re.I)).filter(visible=True)
+        btn = page.locator("button").filter(has_text=_re.compile(r"(Flash|Pro|Argon|Neon|Hydrogen|Carbon)", _re.I)).filter(visible=True)
         n = await btn.count()
         if n == 0:
             log("  model picker not found")
@@ -839,7 +835,7 @@ async def run(args) -> int:
     log(f"Surface: {args.surface}")
     log(f"Prompt ({len(prompt)} chars): {prompt[:80].replace(chr(10), ' ')}...")
 
-    async with make_camoufox(args.headless) as context:
+    async with make_camoufox(not args.headed) as context:
         page = await prepare_persistent_page(context, cookies)
 
         saved: Optional[Path] = None
@@ -914,7 +910,9 @@ def parse_args(argv: Optional[List[str]] = None):
                    help="Gemini model in the composer picker, e.g. 'Argon' | '3.1 Pro' | '3.8 Flash'")
     p.add_argument("--vocals", default="",
                    help="Gemini Music 'Vocals' chip option, e.g. Custom | 'Vocals on' | Instrumental")
-    p.add_argument("--headless", action="store_true", help="Run headless (visible is more reliable)")
+    p.add_argument("--headed", action="store_true",
+        help="Visible browser window. Only when the user must act in it (login, captcha). Default: headless")
+    p.add_argument("--headless", action="store_true", help=argparse.SUPPRESS)  # no-op, kept for old callers
     p.add_argument("--keep-open", action="store_true", help="Keep the browser open after finishing")
     p.add_argument("--debug", action="store_true", help="Save step screenshots to ./debug (music_NN_*.png)")
     p.add_argument("--explore", action="store_true", help="Deep-dump UI (pierces shadow DOM) to adapt selectors")

@@ -4,6 +4,15 @@ All notable changes to GAIA are listed here. Format: [Keep a Changelog](https://
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-07
+
+### Changed
+- Browser jobs now run headless by default, in every script and in the MCP server. A visible window opens only with `--headed` (MCP: `headed: true`), meant for the cases where the user has to act in it (login, captcha). `--headless` still works as a no-op. `make_camoufox` defaults to headless.
+
+### Fixed
+- Music: the Gemini "Upload & tools" menu is no longer a `role=menu` element, so `generate_music` could not open it and failed with "Create music not available". The menu is now found by its items, and the opener retries with a full pointer-event click.
+- Music: the model picker also recognises the current Hydrogen, Neon and Carbon names.
+
 ## [0.2.0] - 2026-12-06
 
 ### Added

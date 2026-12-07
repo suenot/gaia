@@ -366,7 +366,7 @@ async def run(args) -> int:
     log(f"Project: {project}")
     log(f"Prompt: {prompt[:80]}...")
 
-    async with make_camoufox(args.headless) as context:
+    async with make_camoufox(not args.headed) as context:
         # Flow throws benign client errors during boot; swallow them.
         await context.add_init_script(
             "window.addEventListener('error',e=>e.preventDefault(),true);"
@@ -469,7 +469,9 @@ def parse_args(argv: Optional[List[str]] = None):
     p.add_argument("--profile", default="default-release", help="Firefox profile logged into Google")
     p.add_argument("--timeout", type=int, default=600, help="Max seconds to wait for the clip (default 600)")
     p.add_argument("--quiet", type=float, default=10.0, help="Seconds of no change before done (default 10)")
-    p.add_argument("--headless", action="store_true", help="Run headless (visible is more reliable)")
+    p.add_argument("--headed", action="store_true",
+        help="Visible browser window. Only when the user must act in it (login, captcha). Default: headless")
+    p.add_argument("--headless", action="store_true", help=argparse.SUPPRESS)  # no-op, kept for old callers
     p.add_argument("--keep-open", action="store_true", help="Keep the browser open after finishing")
     p.add_argument("--debug", action="store_true", help="Save step screenshots to ./debug/flow_NN_*.png")
     p.add_argument("--explore", action="store_true", help="Deep-dump the UI (pierces shadow DOM)")

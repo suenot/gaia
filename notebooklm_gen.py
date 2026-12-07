@@ -1307,7 +1307,7 @@ async def run(args) -> int:
         # --download-only with no explicit kind: grab whatever the notebook has.
         artifacts = ["audio", "slides", "video"] if args.download_only else ["audio"]
 
-    async with make_camoufox(args.headless) as context:
+    async with make_camoufox(not args.headed) as context:
         page = await prepare_persistent_page(context, cookies)
         # Auto-dismiss any native dialog (e.g. a download-save error popup) so it
         # can't block the page.
@@ -1566,7 +1566,9 @@ def parse_args(argv=None):
     p.add_argument("--audio-length", default="", help="Short | Default | Long")
     p.add_argument("--download-only", action="store_true", help="Skip generation; just download ready artifacts")
     p.add_argument("--timeout", type=int, default=600, help="Max seconds to wait per artifact (default 600)")
-    p.add_argument("--headless", action="store_true")
+    p.add_argument("--headed", action="store_true",
+        help="Visible browser window. Only when the user must act in it (login, captcha). Default: headless")
+    p.add_argument("--headless", action="store_true", help=argparse.SUPPRESS)  # no-op, kept for old callers
     p.add_argument("--keep-open", action="store_true")
     p.add_argument("--debug", action="store_true")
     p.add_argument("--check-ru-slides", action="store_true",

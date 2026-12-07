@@ -230,8 +230,8 @@ RUNNER_CODES = {124: "hard time limit reached: the runner stopped the job", 130:
 
 
 def _common_browser(args: dict, argv: list[str]) -> None:
-    if _bool(args, "headless"):
-        argv.append("--headless")
+    if _bool(args, "headed"):
+        argv.append("--headed")
     if _bool(args, "debug"):
         argv.append("--debug")
 
@@ -836,7 +836,7 @@ B = {"type": "boolean"}
 ABS = {"type": "string", "description": "absolute path"}
 STRS = {"type": "array", "items": {"type": "string"}}
 BROWSER_PROPS = {
-    "headless": {**B, "description": "no visible window (visible is more reliable with Google); default false"},
+    "headed": {**B, "description": "show the browser window. Only when the user must act in it (login, captcha); default false = headless"},
     "debug": {**B, "description": "save step screenshots to debug/ in the repo; default false"},
 }
 JOB_NOTE = " Returns a job_id at once; poll job_status for the result."

@@ -171,7 +171,7 @@ async def run(args) -> int:
     if refs:
         log(f"References: {', '.join(r.name for r in refs)}")
 
-    async with make_camoufox(args.headless) as context:
+    async with make_camoufox(not args.headed) as context:
         page = await open_app(context, cookies, debug=args.debug)
 
         if not await is_logged_in(page):
@@ -257,8 +257,9 @@ def parse_args(argv: Optional[List[str]] = None):
                         "'image 1 is the character, image 2 is the room'.")
     p.add_argument("--prompt", default="", help="Inline prompt text")
     p.add_argument("--prompt-file", default="", help="Read prompt from this file")
-    p.add_argument("--headless", action="store_true",
-                   help="Run headless (default: visible window — more reliable with Google)")
+    p.add_argument("--headed", action="store_true",
+        help="Visible browser window. Only when the user must act in it (login, captcha). Default: headless")
+    p.add_argument("--headless", action="store_true", help=argparse.SUPPRESS)  # no-op, kept for old callers
     p.add_argument("--timeout", type=int, default=240, help="Max seconds to wait for images (default 240)")
     p.add_argument("--quiet", type=float, default=8.0,
                    help="Seconds of no new images before considering generation done (default 8)")

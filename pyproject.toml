@@ -2,7 +2,7 @@
 # Camoufox / Playwright pins have one home; nothing here is built or installed.
 [project]
 name = "gaia"
-version = "0.2.0"
+version = "0.3.0"
 description = "Drive Gemini, Flow and NotebookLM from your own logged-in Google session, from the shell or from Claude Code and Codex over MCP"
 readme = "README.md"
 license = "MIT"

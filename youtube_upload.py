@@ -530,7 +530,7 @@ async def run(args) -> int:
 
     _, cookies = load_cookies(args.profile)
 
-    async with make_camoufox(args.headless) as context:
+    async with make_camoufox(not args.headed) as context:
         page = await prepare_persistent_page(context, cookies)
         page.on("dialog", lambda d: asyncio.create_task(d.accept()))
 
@@ -616,7 +616,9 @@ def parse_args(argv=None):
     p.add_argument("--verify-wait", type=int, default=600,
                    help="Seconds to wait for you to clear a 'Verify it's you' "
                         "challenge in the window (with --keep-open; default 600)")
-    p.add_argument("--headless", action="store_true")
+    p.add_argument("--headed", action="store_true",
+        help="Visible browser window. Only when the user must act in it (login, captcha). Default: headless")
+    p.add_argument("--headless", action="store_true", help=argparse.SUPPRESS)  # no-op, kept for old callers
     p.add_argument("--keep-open", action="store_true",
                    help="Leave the browser open at the end (Ctrl+C to quit)")
     p.add_argument("--debug", action="store_true",

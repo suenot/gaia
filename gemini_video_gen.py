@@ -463,7 +463,7 @@ async def run(args) -> int:
         return 2
     log(f"Prompt ({len(prompt)} chars): {prompt[:80].replace(chr(10), ' ')}...")
 
-    async with make_camoufox(args.headless) as context:
+    async with make_camoufox(not args.headed) as context:
         page = await open_app(context, cookies, debug=args.debug)
 
         if not await is_logged_in(page):
@@ -585,7 +585,9 @@ def parse_args(argv: Optional[List[str]] = None):
                    help="Open the dedicated 'Create video' studio instead of the plain "
                         "chat flow (experimental; default off — the plain image+prompt "
                         "chat flow is what generates inline video)")
-    p.add_argument("--headless", action="store_true", help="Run headless (visible is more reliable)")
+    p.add_argument("--headed", action="store_true",
+        help="Visible browser window. Only when the user must act in it (login, captcha). Default: headless")
+    p.add_argument("--headless", action="store_true", help=argparse.SUPPRESS)  # no-op, kept for old callers
     p.add_argument("--timeout", type=int, default=600, help="Max seconds to wait for the video (default 600)")
     p.add_argument("--quiet", type=float, default=10.0,
                    help="Seconds of no change before generation is considered done (default 10)")
