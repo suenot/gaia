@@ -516,7 +516,8 @@ Offline tests (fake scripts, no browser): \`uv run --no-project --python 3.12 --
    **pinned fingerprint** (`.camoufox_profile/` + `.camoufox_fp.pkl`). Firefox
    cookies are injected only to bootstrap the first run; afterwards GAIA reuses its
    own session, so the same device is presented every time and your Firefox login
-   is never disturbed again.
+   is never disturbed again. The profile opens with the installed Camoufox build that
+   used it last, whatever build is active on the machine.
 3. **Prompt** — the Quill `contenteditable` editor is filled via Playwright
    `fill()` (bypasses the entry-animation overlay that intercepts real clicks and
    handles multi-line without an early send), then `Enter` submits.

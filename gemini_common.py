@@ -11,6 +11,7 @@ so this lands us in a fully logged-in app.
 from __future__ import annotations
 
 import pickle
+import re
 import time
 from pathlib import Path
 from typing import List, Optional, Tuple
@@ -97,6 +98,24 @@ def _geoip_available() -> bool:
         return False
 
 
+def _profile_browser() -> Tuple[Optional[str], Optional[int]]:
+    """(installed build, Firefox major version) that used the profile last, or
+    (None, None) for a new profile or a removed build.
+
+    Camoufox has one active build for the whole machine, and another project can
+    switch it. Firefox refuses to open a profile with an older build than the one
+    that used it last, so the build comes from the profile, not from Camoufox."""
+    try:
+        ini = (CAMOUFOX_PROFILE_DIR / "compatibility.ini").read_text()
+    except OSError:
+        return None, None
+    version = re.search(r"^LastVersion=(\d+)", ini, re.M)
+    build = re.search(r"^LastPlatformDir=(.*[\\/]browsers[\\/]([^\\/]+)[\\/]([^\\/\n]+))", ini, re.M)
+    if not version or not build or not Path(build[1]).is_dir():
+        return None, None
+    return f"{build[2]}/{build[3]}", int(version[1])
+
+
 def make_camoufox(headless: bool = True):
     """Return an AsyncCamoufox context manager configured for a STABLE identity:
     a persistent profile (its own Google session survives across runs) and a
@@ -122,6 +141,10 @@ def make_camoufox(headless: bool = True):
         # Fixed, normal-sized window (not the fingerprint's full screen).
         window=(1440, 900),
     )
+    build, major = _profile_browser()
+    if build is not None:
+        # The version goes with the build: Camoufox writes it into the user agent.
+        opts.update(browser=build, ff_version=major)
     fp = _stable_fingerprint()
     if fp is not None:
         opts["fingerprint"] = fp
