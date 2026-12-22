@@ -4,6 +4,11 @@ All notable changes to GAIA are listed here. Format: [Keep a Changelog](https://
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-22
+
+### Fixed
+- Browser jobs no longer stop with "This profile was last used with a newer version of this application" after another project switches the active Camoufox build. GAIA now opens its profile with the installed build that used it last (#1).
+
 ## [0.3.0] - 2026-12-07
 
 ### Changed
