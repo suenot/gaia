@@ -4,6 +4,16 @@ All notable changes to GAIA are listed here. Format: [Keep a Changelog](https://
 
 ## [Unreleased]
 
+## [0.3.7] - 2026-12-24
+
+### Added
+- Song prompts in Russian and Chinese (`prompts/i18n`): the lyrics as sung, and the native, stress-marked and first translated variants they came from.
+- The Aperture icon in the README, with its files, colors and usage note in `assets/brand`.
+
+### Fixed
+- `gen_vertical_batch.py`, `prompts/i18n/make_prompts.py` and the scripts in `prompts/hyperstaranie` find the repo by their own location. They held one fixed folder and stopped working when the checkout moved.
+- `make_prompts.py` writes to the `_old` files, so a new run no longer replaces the lyrics as sung.
+
 ## [0.3.6] - 2026-12-24
 
 ### Fixed

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Generate remaining hyperstaranie frames sequentially (gaia single-session rule).
-# Run from /Users/suenot/projects/sdvg/gaia
+# Runs from the repo root, wherever it is called from.
 # Usage: bash prompts/hyperstaranie/run_all.sh 02 16
 set -u
-cd /Users/suenot/projects/sdvg/gaia
+cd "$(dirname "$0")/../.." || exit 1
 
 START="${1:-02}"
 END="${2:-16}"

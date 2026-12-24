@@ -1,15 +1,14 @@
-Length: 0:30. A very short 30-second jingle for a children's cartoon about a hamster chef running a busy diner. Sung in Mandarin Chinese.
-Vaudeville revival swing with tuba, clarinet, banjo, stomping drums and a theatrical male crooner, 150 BPM: no long intro, vocals start at once, one chorus, then a big ending hit.
-
 Title: "三明治棋局"
 
-Lyrics (sing exactly these Mandarin Chinese lyrics, no English words):
+Lyrics (written by Gemini from the theme, taken from the embedded subtitle of song_zh_native_raw.mp4):
 [Chorus]
-订单簿第二层，
-买卖报价一目了然，
-MEV潜伏在内存池的暗处，
-三明治攻击留下印记，
-读懂订单簿，读懂订单簿，
-市场微观结构跑不掉，
-撮合的铃声响起，
-延迟最懂它。
+小仓鼠 掌勺忙 叮咚响
+炒菜锅 里翻滚 香味长
+大火煮 小火熬 真热闹
+美味菜 眨眼间 全备好
+账本上 的数据 在奔跑
+每一道 菜都有 精准道
+自动化 的厨房 真奇妙
+金币像 爆米花 往下掉
+最后这 一大桌 全上齐
+咱们的 小餐厅 第一名

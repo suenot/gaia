@@ -3,7 +3,7 @@
 import subprocess, sys
 from pathlib import Path
 
-D = Path("/Users/suenot/projects/sdvg/gaia/prompts/hyperstaranie/_916")
+D = Path(__file__).resolve().parent / "_916"
 OUT = D.parent
 
 def build(frames, out_path, clip=4.0, fade=0.6):

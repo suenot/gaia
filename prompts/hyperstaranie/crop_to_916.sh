@@ -2,7 +2,7 @@
 # Crop each frame_sNN.png to exact 1080x1920 (9:16) for Shorts.
 # Source is ~572x1024 (already near 9:16). Scale up + crop sliver.
 set -u
-cd /Users/suenot/projects/sdvg/gaia/prompts/hyperstaranie
+cd "$(dirname "$0")" || exit 1
 mkdir -p _916
 for f in frame_s*.png; do
   [[ -f "$f" ]] || continue

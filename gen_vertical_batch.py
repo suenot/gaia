@@ -17,7 +17,7 @@ from gemini_common import (
 )
 from gemini_image_gen import JS_COLLECT_IMAGES, wait_for_images, _grab_one
 
-GAIA = Path("/Users/suenot/projects/sdvg/gaia")
+GAIA = Path(__file__).resolve().parent
 STYLE = Path("/Users/suenot/projects/sdvg/youtube_styles/style-library/buzz-hook-slide/samples/05-ink-theater.png")
 ASPECT = GAIA / "assets/aspect-9x16.png"
 DESKTOP = Path("/Users/suenot/projects/trading/marketmaker/video_maker/storyboards/distance-approach-pairs-trading/ink-theater-v3")

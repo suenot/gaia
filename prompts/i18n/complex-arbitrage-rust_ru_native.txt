@@ -1,0 +1,4 @@
+Length: 0:25. A very short 25-second jingle for a children's cartoon about a crab sailor on a ship. Sung in Russian.
+Rollicking sea-shanty with stomping boots, accordion, fiddle and a gang-vocal chorus of sailors, 120 BPM: 3-second instrumental intro, one chorus, then a big ending hit.
+
+Compose original Russian lyrics for this song, written natively in Russian (not a translation from English): short, simple, singable lines with natural rhymes and everyday Russian words, four lines in the chorus, no English words. Theme of the chorus: Complex Arbitrage in Rust (explain the idea in simple images). Title: "Сложный арбитраж на Rust".

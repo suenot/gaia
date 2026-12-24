@@ -3,9 +3,9 @@ Length: 0:25. A very short 25-second jingle for a children's cartoon about surfi
 
 Title: "Моделирование волатильности и режимы"
 
-Lyrics (sing exactly these Russian lyrics, no English words):
+Lyrics (written by Gemini from the theme, taken from the embedded subtitles of song_ru_native_raw.mp4):
 [Chorus]
-Лови штиль, лови шторм,
-У каждого режима своя форма,
-Меряй волну, читай море,
-Моделирование волатильности и режимы!
+Море то спокойно, то бушует шторм,
+Черепашки серферы на волнах в унисон,
+Мы замерим риск, поймаем нужный ход,
+Волатильность нас вперед несет!
