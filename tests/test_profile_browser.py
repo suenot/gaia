@@ -28,3 +28,19 @@ def test_removed_build_falls_back_to_the_active_one(tmp_path, monkeypatch):
 def test_new_profile_uses_the_active_build(tmp_path, monkeypatch):
     monkeypatch.setattr(gc, "CAMOUFOX_PROFILE_DIR", tmp_path / "none")
     assert gc._profile_browser() == (None, None)
+
+
+def test_the_browser_makes_no_sound(tmp_path, monkeypatch):
+    import sys
+    import types
+
+    seen = {}
+    fake = types.ModuleType("camoufox.async_api")
+    fake.AsyncCamoufox = lambda **opts: seen.update(opts)
+    monkeypatch.setitem(sys.modules, "camoufox", types.ModuleType("camoufox"))
+    monkeypatch.setitem(sys.modules, "camoufox.async_api", fake)
+    monkeypatch.setattr(gc, "CAMOUFOX_PROFILE_DIR", tmp_path / "profile")
+    monkeypatch.setattr(gc, "_geoip_available", lambda: False)
+    monkeypatch.setattr(gc, "_stable_fingerprint", lambda: None)
+    gc.make_camoufox()
+    assert seen["firefox_user_prefs"]["media.volume_scale"] == "0.0"

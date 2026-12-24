@@ -4,6 +4,11 @@ All notable changes to GAIA are listed here. Format: [Keep a Changelog](https://
 
 ## [Unreleased]
 
+## [0.3.6] - 2026-12-24
+
+### Fixed
+- The browser makes no sound any more. AI Studio plays every new recording by itself, and the headless browser sent it to the speakers of the machine. Downloaded audio and video files stay as they were.
+
 ## [0.3.5] - 2026-12-24
 
 ### Fixed
