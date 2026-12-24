@@ -1,11 +1,12 @@
-Length: 0:25. A very short 25-second jingle for a children's cartoon about friendly robots dancing on a neon city floor. Sung in Mandarin Chinese.
-80s synth-funk with slap bass, gated drums, synth stabs, talkbox and vocoder robot vocals, 112 BPM: 3-second instrumental intro, one chorus, then a big ending hit.
-
 Title: "交易智能体"
 
-Lyrics (sing exactly these Mandarin Chinese lyrics, no English words):
+Lyrics (written by Gemini from the theme, taken from the embedded subtitle of song_zh_native_raw.mp4):
 [Chorus]
-哔哔啵啵，信号跑，
-智能体交易不睡觉，
-观察，决策，再行动，
-交易智能体，出发啦！
+(滴答 嘟嘟 滴答 嘟嘟)
+(跳舞 的 机器人)
+数据 连成 线
+方块 在 眼前
+快乐 的 交换
+明天 更 耀眼
+就在 这一刻
+嗨

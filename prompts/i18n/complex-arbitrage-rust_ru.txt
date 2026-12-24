@@ -1,11 +1,13 @@
-Length: 0:25. A very short 25-second jingle for a children's cartoon about a crab sailor on a ship. Sung in Russian.
-Rollicking sea-shanty with stomping boots, accordion, fiddle and a gang-vocal chorus of sailors, 120 BPM: 3-second instrumental intro, one chorus, then a big ending hit.
-
 Title: "Краб-арбитражник"
 
-Lyrics (sing exactly these Russian lyrics, no English words):
+Lyrics (written by Gemini from the theme, taken from the embedded subtitle of song_ru_native_raw.mp4):
 [Chorus]
-Раз-два, цикл плывет,
-Граф и матрица ведут,
-Споты, фьючи, море цен,
-Краб-капитан, держи курс!
+Краб поплыл на остров Восток
+Где дешевый был котелок
+А на Западе сбыл вдвойне
+Всю монету забрал себе
+Разница цен вот наш куш
+Полный трюм золотых груш
+Сложный арбитраж на Rust
+Прибыль верную нам даст
+АРБИТРАЖ! ЭХ!

@@ -1,15 +1,8 @@
-Length: 0:30. A very short 30-second jingle for a children's cartoon about a hamster chef running a busy diner. Sung in Russian.
-Vaudeville revival swing with tuba, clarinet, banjo, stomping drums and a theatrical male crooner, 150 BPM: no long intro, vocals start at once, one chorus, then a big ending hit.
-
 Title: "Сэндвич-гамбит"
 
-Lyrics (sing exactly these Russian lyrics, no English words):
+Lyrics (written by Gemini from the theme, taken from the embedded subtitle of song_ru_native_raw.mp4):
 [Chorus]
-Стакан на втором уровне,
-Биды и аски как на ладони,
-MEV крадется в мемпуле тьмы,
-Сэндвич-атаки оставляют след,
-Читай стакан, читай стакан,
-Микроструктура не уйдет,
-Звенит звонок матчинга,
-Задержка знает толк.
+Хомячок на кухне шустро варит суп
+В каждый блок заносит он капустный куб
+Все заказы в цепь связал наш повар сам
+Дефи и квант летят по адресам

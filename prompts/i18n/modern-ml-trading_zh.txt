@@ -1,11 +1,10 @@
-Length: 0:25. A very short 25-second jingle for a children's cartoon about a clever owl scientist growing little models in a lab. Sung in Mandarin Chinese.
-electro-swing with bouncy swing drums, punchy brass, upright bass, playful female lead vocals, 126 BPM: 3-second instrumental intro, one chorus, then a big ending hit.
-
 Title: "现代机器学习交易"
 
-Lyrics (sing exactly these Mandarin Chinese lyrics, no English words):
+Lyrics (written by Gemini from the theme, taken from the embedded subtitle of song_zh_native_raw.mp4):
 [Chorus]
-拟合刚好，别过拟合，
-每一步都要验证，
-树和网络，学习成长，
-现代机器学习，交易之星！
+(猫头鹰 咕咕 滴答滴)
+夜空下 亮起灯 咕咕博士在思考
+写代码 算数据 数字模型在长高
+一闪闪 红与绿 市场规律全抓到
+小机器 变聪明 现代交易真奇妙
+看我们 的模型 最棒啦

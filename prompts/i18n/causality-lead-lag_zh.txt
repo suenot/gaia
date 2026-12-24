@@ -1,11 +1,14 @@
-Length: 0:25. A very short 25-second jingle for a children's cartoon about a detective fox following footprints. Sung in Mandarin Chinese.
-jazz-noir spy theme with walking upright bass, muted trumpet, brushed drums, vibraphone, smoky female vocals, 118 BPM: 3-second instrumental intro, one chorus, then a big ending hit.
-
 Title: "市场因果与领先滞后"
 
-Lyrics (sing exactly these Mandarin Chinese lyrics, no English words):
+Lyrics (written by Gemini from the theme, taken from the embedded subtitle of song_zh_native_raw.mp4):
 [Chorus]
-领先，滞后，一步一步，
-跟着市场留下的脚印，
-找出原因，验证两次，
-市场因果与领先滞后！
+夜色深 雾蒙蒙
+狐狸侦探 悄悄现身
+放大镜 找线索
+不放过 任何蛛丝马迹
+脚印走在最前头
+小狐狸紧跟在后
+因果关系看透透
+市场领先不用愁
+看透线索 走在前头
+狐狸侦探 市场大赢家

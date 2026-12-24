@@ -1,11 +1,9 @@
-Length: 0:25. A very short 25-second jingle for a children's cartoon about a cheerful octopus juggling with eight arms on a coral reef. Sung in Russian.
-upbeat ska with a punchy horn section, offbeat skank guitar, bouncy bass, cheerful gang vocals, 150 BPM: 3-second instrumental intro, one chorus, then a big ending hit.
-
 Title: "Восемь рук на стакане"
 
-Lyrics (sing exactly these Russian lyrics, no English words):
+Lyrics (written by Gemini from the theme, taken from the embedded subtitle of song_ru_native_raw.mp4):
 [Chorus]
-Купи дешево, продай дорого,
-Котируй обе стороны, рыбки плывут,
-Узкий спред, твердая рука,
-Маркетмейкер! Маркетмейкер из песка!
+Осьминог ракушки ловит
+И баланс на рифе строит
+Всем меняет он кораллы
+Чтоб торговля не пропадала
+ВСЕ!
