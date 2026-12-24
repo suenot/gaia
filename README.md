@@ -1,6 +1,13 @@
 # GAIA — Google AI Automation
 
 <p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/symbol-dark.svg">
+    <img src="assets/brand/symbol.svg" alt="GAIA Aperture" width="96">
+  </picture>
+</p>
+
+<p align="center">
   <img src="assets/gaia_comic.png" alt="GAIA — automate Google's creative AI from one logged-in session" width="820">
 </p>
 
