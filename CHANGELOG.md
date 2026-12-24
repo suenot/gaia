@@ -4,6 +4,13 @@ All notable changes to GAIA are listed here. Format: [Keep a Changelog](https://
 
 ## [Unreleased]
 
+## [0.3.5] - 2026-12-24
+
+### Fixed
+- AI Studio speech in the browser (`aistudio_ui_tts.py`): when a run ends without audio, the job presses Run again, up to three times in all, and prints what the page says. It used to stop at once with "UI changed: no Download button in the player", although the same text was spoken on the next press. (#9)
+- The same job waits up to 20 more seconds for the voice list to load. It used to look once and report that the voice does not exist.
+- When the page says that a limit is reached, the job stops after the first run. A run without audio now ends with exit code 5, not 50.
+
 ## [0.3.4] - 2026-12-24
 
 ### Fixed

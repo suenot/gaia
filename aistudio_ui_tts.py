@@ -38,7 +38,14 @@ from gemini_common import load_cookies, log, make_camoufox, prepare_persistent_p
 
 URL = "https://aistudio.google.com/generate-speech"
 
+LIMIT = re.compile(r"quota|rate.?limit|limit (reached|exceeded)|reached your|too many requests", re.I)
+
+
 class UIChanged(Exception):
+    pass
+
+
+class NoAudio(Exception):
     pass
 
 
@@ -58,8 +65,12 @@ async def pick_voice(page, voice: str, debug: bool) -> None:
     except Exception as exc:  # noqa: BLE001
         raise UIChanged(f"voice search box: {exc}") from exc
     await page.wait_for_timeout(2500)
-    await shot(page, "aistudio_tts_10_voice_search", debug)
     cand = page.get_by_role("button", name=re.compile(rf"^{re.escape(voice)}( \(Current\))?$", re.I))
+    for _ in range(20):  # the library loads from the network, on a busy day for many seconds
+        if await cand.count():
+            break
+        await page.wait_for_timeout(1000)
+    await shot(page, "aistudio_tts_10_voice_search", debug)
     if not await cand.count():
         raise UIChanged(f"voice '{voice}' not found in the voice library")
     await cand.first.click()
@@ -105,6 +116,35 @@ async def wait_done(page, timeout_s: int) -> bool:
         if calm >= 2:
             return True
     return False
+
+
+async def notice(page) -> str:
+    """What the page says in its pop-ups and error boxes, in one line."""
+    texts = await page.locator("mat-snack-bar-container, [role=alert], ms-callout").all_inner_texts()
+    return " | ".join(" ".join(t.split()) for t in texts if t.strip())[:300]
+
+
+async def generate(page, timeout_s: int, tries: int = 3) -> bool:
+    """Press Run until the player has a track. AI Studio now and then ends a run
+    without audio and without a reason; the same text is spoken on the next press.
+    A limit is not pressed against."""
+    run_btn = page.get_by_role("button", name=re.compile(r"^Run"))
+    download = page.get_by_role("button", name="Download")
+    for attempt in range(1, tries + 1):
+        await click(run_btn, "Run button")
+        log("  generating..." + (f" (try {attempt} of {tries})" if attempt > 1 else ""))
+        if not await wait_done(page, timeout_s):
+            return False
+        if await download.count():
+            return True
+        said = await notice(page)
+        log(f"  the run ended without audio; the page says: {said or 'nothing'}")
+        if LIMIT.search(said):
+            raise NoAudio(said)
+        await shot(page, f"aistudio_tts_35_no_audio_{attempt}", True)
+        if attempt < tries:
+            await page.wait_for_timeout(5000 * attempt)
+    raise NoAudio(f"{tries} runs ended without audio")
 
 
 async def run(args) -> int:
@@ -153,16 +193,12 @@ async def run(args) -> int:
                 raise UIChanged(f"text box: {exc}") from exc
             await page.wait_for_timeout(800)
             await shot(page, "aistudio_tts_30_filled", args.debug)
-            await click(page.get_by_role("button", name=re.compile(r"^Run")), "Run button")
-            log("  generating...")
-            if not await wait_done(page, args.timeout):
+            if not await generate(page, args.timeout):
                 await shot(page, "aistudio_tts_40_timeout", True)
                 log("Generation did not finish before the timeout.")
                 return 5
             await shot(page, "aistudio_tts_40_result", args.debug)
             dl_btn = page.get_by_role("button", name="Download")
-            if not await dl_btn.count():
-                raise UIChanged("no Download button in the player")
             async with page.expect_download(timeout=60_000) as info:
                 await dl_btn.last.click()
             dl = await info.value
@@ -182,6 +218,9 @@ async def run(args) -> int:
             if args.keep_open:
                 await hold(page)
             return 0
+        except NoAudio as exc:
+            log(f"No audio: {exc}")
+            return 5
         except UIChanged as exc:
             log(f"UI changed: {exc}")
             await shot(page, "aistudio_tts_99_ui_changed", True)
