@@ -116,6 +116,12 @@ def _profile_browser() -> Tuple[Optional[str], Optional[int]]:
     return f"{build[2]}/{build[3]}", int(version[1])
 
 
+# AI Studio plays every new recording by itself, and a headless browser still has
+# sound. Firefox multiplies its output volume by this preference, so nothing is
+# heard on the machine. Downloaded files are not affected.
+SILENT = {"media.volume_scale": "0.0"}
+
+
 def make_camoufox(headless: bool = True):
     """Return an AsyncCamoufox context manager configured for a STABLE identity:
     a persistent profile (its own Google session survives across runs) and a
@@ -140,6 +146,7 @@ def make_camoufox(headless: bool = True):
         user_data_dir=str(CAMOUFOX_PROFILE_DIR),
         # Fixed, normal-sized window (not the fingerprint's full screen).
         window=(1440, 900),
+        firefox_user_prefs=SILENT,
     )
     build, major = _profile_browser()
     if build is not None:
