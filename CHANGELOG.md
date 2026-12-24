@@ -4,6 +4,12 @@ All notable changes to GAIA are listed here. Format: [Keep a Changelog](https://
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-12-24
+
+### Fixed
+- Music: when the page falls back to the empty start page while a track is being made, the job returns to the conversation and picks the track up there. It used to wait on the empty page until the timeout, and the finished track was lost.
+- Music: the refusals "I wasn't able to" and "I'm not able to" also stop the job at once.
+
 ## [0.3.2] - 2026-12-24
 
 ### Fixed
