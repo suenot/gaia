@@ -109,6 +109,7 @@ python3 login_camoufox.py --bootstrap
 | `cookies_firefox.py`  | Extract & convert Firefox cookies → Playwright format |
 | `explore.py`          | Dev tool: deep-walk the DOM (incl. shadow roots) to find selectors if the UI changes |
 | `prompts/*.txt`       | Example prompts (image, motion, text-video, flow) |
+| `prompts/i18n/*.txt`  | Song prompts in Russian and Chinese. `<song>_<lang>.txt` holds the lyrics as sung; `_native` asks Gemini to write the lyrics itself, `_stress` and `_stresscaps` mark the stressed vowels, `_old` is the first translated version (written by `make_prompts.py`) |
 | `aistudio/`, `tests/aistudio/`, `docs/aistudio-speech-research.md` | AI Studio speech package, its offline test suite and the research notes behind it |
 | `probe_notebook_url.py` | Diagnostic: walks the candidate NotebookLM / Gemini Notebook URLs and reports which one shows the notebook list (see Notes) |
 | `diag_*.py` (5 files) | One-off Gemini composer diagnostics (attach, composer, network, send, submit); read before running |

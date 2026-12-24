@@ -1,5 +1,5 @@
 import re, pathlib
-P = pathlib.Path('/Users/suenot/projects/sdvg/gaia/prompts')
+P = pathlib.Path(__file__).resolve().parent.parent
 O = P / 'i18n'
 EXTRA = {  # collections whose songs were supplied by the user: style written by hand
  'statistical-arbitrage-pairs': ("Length: 0:29. A very short 29-second jingle for a children's cartoon about a pianist cat and two penguins on a vaudeville stage.",
@@ -52,5 +52,5 @@ for c, d in L.items():
     for lg,(title,lyr) in d.items():
         l1x = l1.rstrip('.') + f". Sung in {LANG[lg]}."
         txt = f'{l1x}\n{l2}\n\nTitle: "{title}"\n\nLyrics (sing exactly these {LANG[lg]} lyrics, no English words):\n[Chorus]\n{lyr}\n'
-        (O/f'{c}_{lg}.txt').write_text(txt)
+        (O/f'{c}_{lg}_old.txt').write_text(txt)  # never the plain name: that file holds the lyrics as sung
 print(sorted(x.name for x in O.glob('*.txt')))

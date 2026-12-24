@@ -8,7 +8,7 @@ GAP silence after it (breathing). Compensates xfade overlap.
 import subprocess, json, sys
 from pathlib import Path
 
-ROOT = Path("/Users/suenot/projects/sdvg/gaia/prompts/hyperstaranie")
+ROOT = Path(__file__).resolve().parent
 FRAMES = ROOT / "_916"
 AUDIO  = ROOT / "audio"
 OUT    = ROOT
