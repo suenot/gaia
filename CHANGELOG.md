@@ -4,6 +4,12 @@ All notable changes to GAIA are listed here. Format: [Keep a Changelog](https://
 
 ## [Unreleased]
 
+## [0.3.4] - 2026-12-24
+
+### Fixed
+- Questions about an audio file (`gemini_audio_ask.py`): the job waits until Gemini marks its answer as complete. It used to take a text that stood still for 12 seconds as final, so a long transcript could come back as its first line.
+- The same job ends with an error when the answer is not complete in time, and writes no partial text. The default timeout is 360 seconds instead of 240.
+
 ## [0.3.3] - 2026-12-24
 
 ### Fixed
