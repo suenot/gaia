@@ -4,6 +4,13 @@ All notable changes to GAIA are listed here. Format: [Keep a Changelog](https://
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-24
+
+### Fixed
+- Music: when Gemini answers with a refusal or an error instead of a track, the job stops after a few seconds. It used to wait for the whole timeout, about six minutes.
+- Music: the model picker is found by its label. The old search for "Pro" among all buttons also matched the "Business promo" template card, clicked it and attached the template to the request.
+- Music: a model that is already selected is left alone, and the log lists the models Gemini offers.
+
 ## [0.3.1] - 2026-12-22
 
 ### Fixed

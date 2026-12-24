@@ -34,6 +34,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import base64
+import re
 import sys
 import time
 from pathlib import Path
@@ -348,6 +349,11 @@ async def collect_audio(page) -> List[dict]:
         return []
 
 
+# What Gemini says instead of a track. Without this check every refusal costs the whole timeout (about six minutes).
+REFUSED = re.compile(r"encounter(ing|ed) an error|something went wrong|can['’]t (help|create|generate)|unable to|limit"
+                     r"|hard time fulfilling|steering clear", re.I)
+
+
 async def wait_for_audio(page, timeout_s: int, quiet_s: float, debug: bool,
                          baseline: Optional[set] = None, reload_after_s: float = 150) -> List[dict]:
     """Poll until generated <audio> / audio links appear and stabilize.
@@ -364,6 +370,7 @@ async def wait_for_audio(page, timeout_s: int, quiet_s: float, debug: bool,
     start = time.time()
     shot_taken = False
     reloaded = False
+    refused = ""
     while time.time() < deadline:
         # The live chat sometimes never renders the reply (track or refusal);
         # a single reload of the conversation shows it.
@@ -377,6 +384,18 @@ async def wait_for_audio(page, timeout_s: int, quiet_s: float, debug: bool,
             reloaded = True
         auds = await collect_audio(page)
         changed = False
+        if not auds and time.time() - start > 12:
+            # A text answer with no track after it is final: do not wait for the timeout.
+            try:
+                texts = await page.locator("model-response").all_inner_texts()
+            except Exception:  # noqa: BLE001
+                texts = []
+            said = " ".join(texts[-1].split()) if texts else ""
+            if REFUSED.search(said):
+                if refused == said:
+                    log("  the reply is a refusal, not a track: stop waiting")
+                    break
+                refused = said
         for a in auds:
             key = a["src"]
             if key in baseline:
@@ -505,15 +524,21 @@ async def set_music_model(page, model: str, debug: bool) -> bool:
     """Pick the Gemini model in the composer's model picker (e.g. '4 Argon', '3.1 Pro')."""
     import re as _re
     try:
-        btn = page.locator("button").filter(has_text=_re.compile(r"(Flash|Pro|Argon|Neon|Hydrogen|Carbon)", _re.I)).filter(visible=True)
+        # by its label: a search for "Pro" among all buttons also finds the "Business promo" template and attaches it
+        btn = page.locator("button[aria-label*='mode picker' i], [data-test-id='bard-mode-menu-button'] button").filter(visible=True)
         n = await btn.count()
+        if n and _re.search(_re.escape(model), await btn.last.inner_text(), _re.I):
+            log(f"  model already {model}")
+            return True
         if n == 0:
             log("  model picker not found")
             return False
         await btn.last.click(timeout=4000)
         await page.wait_for_timeout(800)
         await shot(page, "music_model_menu", debug)
-        item = page.locator("[role=menuitemradio], [role=menuitem], [role=option]").filter(has_text=_re.compile(_re.escape(model), _re.I))
+        choices = page.locator("[role=menuitemradio], [role=menuitem], [role=option]")
+        log("  models offered: " + " | ".join(" ".join(t.split()) for t in await choices.filter(visible=True).all_inner_texts())[:300])
+        item = choices.filter(has_text=_re.compile(_re.escape(model), _re.I))
         await item.first.wait_for(state="visible", timeout=5000)
         await item.first.click(timeout=4000)
         await _wait_chip_menu_closed(page)
