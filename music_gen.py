@@ -351,7 +351,10 @@ async def collect_audio(page) -> List[dict]:
 
 # What Gemini says instead of a track. Without this check every refusal costs the whole timeout (about six minutes).
 REFUSED = re.compile(r"encounter(ing|ed) an error|something went wrong|can['’]t (help|create|generate)|unable to|limit"
-                     r"|hard time fulfilling|steering clear", re.I)
+                     r"|hard time fulfilling|steering clear|(wasn|weren|isn|aren)['’]t able to", re.I)
+
+
+CHAT_URL = re.compile(r"/app/[0-9a-f]{8,}")
 
 
 async def wait_for_audio(page, timeout_s: int, quiet_s: float, debug: bool,
@@ -371,7 +374,17 @@ async def wait_for_audio(page, timeout_s: int, quiet_s: float, debug: bool,
     shot_taken = False
     reloaded = False
     refused = ""
+    chat = ""            # address of the conversation once Gemini has given it one
+    returned = 0.0
     while time.time() < deadline:
+        if CHAT_URL.search(page.url):
+            chat = page.url
+        elif chat and not seen and time.time() - returned > 45:
+            # A reload while the track is being made can land on the empty start page; the track then appears in the conversation only.
+            log("  the page left the conversation; going back to it")
+            returned = time.time()
+            await goto_url(page, chat)
+            await page.wait_for_timeout(5000)
         # The live chat sometimes never renders the reply (track or refusal);
         # a single reload of the conversation shows it.
         if not seen and not reloaded and time.time() - start > reload_after_s and "/app/" in page.url:
